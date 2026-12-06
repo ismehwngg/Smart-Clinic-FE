@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { useNavigate, useParams, Link } from 'react-router-dom';
+import { useState, useEffect } from "react";
+import { useNavigate, useParams, Link } from "react-router-dom";
 import {
   CalendarCheck,
   ArrowLeft,
@@ -10,14 +10,25 @@ import {
   FileText,
   Save,
   CheckCircle2,
-  XCircle
-} from 'lucide-react';
-import toast from 'react-hot-toast';
-import api from '../../services/api';
+  XCircle,
+} from "lucide-react";
+import toast from "react-hot-toast";
+import api from "../../services/api";
 
 const QUICK_TIME_SLOTS = [
-  '08:00', '08:30', '09:00', '09:30', '10:00', '10:30',
-  '13:30', '14:00', '14:30', '15:00', '15:30', '16:00', '16:30'
+  "08:00",
+  "08:30",
+  "09:00",
+  "09:30",
+  "10:00",
+  "10:30",
+  "13:30",
+  "14:00",
+  "14:30",
+  "15:00",
+  "15:30",
+  "16:00",
+  "16:30",
 ];
 
 export default function AppointmentEdit() {
@@ -30,15 +41,15 @@ export default function AppointmentEdit() {
   const [isFetchingData, setIsFetchingData] = useState(true);
 
   const [formData, setFormData] = useState({
-    patientId: '',
-    patientName: '',
-    doctorId: '',
-    doctorName: '',
-    date: '',
-    time: '',
-    status: 'Scheduled',
-    reason: '',
-    notes: ''
+    patientId: "",
+    patientName: "",
+    doctorId: "",
+    doctorName: "",
+    date: "",
+    time: "",
+    status: "Scheduled",
+    reason: "",
+    notes: "",
   });
 
   useEffect(() => {
@@ -46,9 +57,9 @@ export default function AppointmentEdit() {
       setIsFetchingData(true);
       try {
         const [patientsRes, doctorsRes, appRes] = await Promise.all([
-          api.get('/patients'),
-          api.get('/doctors'),
-          api.get('/appointments')
+          api.get("/patients"),
+          api.get("/doctors"),
+          api.get("/appointments"),
         ]);
 
         const patientsList = patientsRes.data || [];
@@ -61,23 +72,23 @@ export default function AppointmentEdit() {
         const found = appList.find((a) => String(a.id) === String(id));
         if (found) {
           setFormData({
-            patientId: found.patientId || '',
-            patientName: found.patientName || '',
-            doctorId: found.doctorId || '',
-            doctorName: found.doctorName || '',
-            date: found.date || '',
-            time: found.time || '08:30',
-            status: found.status || 'Scheduled',
-            reason: found.reason || found.notes || '',
-            notes: found.notes || found.reason || ''
+            patientId: found.patientId || "",
+            patientName: found.patientName || "",
+            doctorId: found.doctorId || "",
+            doctorName: found.doctorName || "",
+            date: found.date || "",
+            time: found.time || "08:30",
+            status: found.status || "Scheduled",
+            reason: found.reason || found.notes || "",
+            notes: found.notes || found.reason || "",
           });
         } else {
-          toast.error('Không tìm thấy lịch hẹn khám này!');
-          navigate('/appointments');
+          toast.error("Không tìm thấy lịch hẹn khám này!");
+          navigate("/appointments");
         }
       } catch (error) {
-        console.error('Lỗi tải chi tiết lịch hẹn:', error);
-        toast.error('Không thể tải thông tin lịch hẹn!');
+        console.error("Lỗi tải chi tiết lịch hẹn:", error);
+        toast.error("Không thể tải thông tin lịch hẹn!");
       } finally {
         setIsFetchingData(false);
       }
@@ -92,7 +103,7 @@ export default function AppointmentEdit() {
     setFormData((prev) => ({
       ...prev,
       patientId: selectedId,
-      patientName: foundPat ? foundPat.fullName : prev.patientName
+      patientName: foundPat ? foundPat.fullName : prev.patientName,
     }));
   };
 
@@ -102,7 +113,7 @@ export default function AppointmentEdit() {
     setFormData((prev) => ({
       ...prev,
       doctorId: selectedId,
-      doctorName: foundDoc ? foundDoc.fullName : prev.doctorName
+      doctorName: foundDoc ? foundDoc.fullName : prev.doctorName,
     }));
   };
 
@@ -113,15 +124,17 @@ export default function AppointmentEdit() {
       const payload = {
         ...formData,
         reason: formData.reason.trim(),
-        notes: formData.reason.trim()
+        notes: formData.notes,
       };
 
       await api.put(`/appointments/${id}`, payload);
-      toast.success('Cập nhật lịch hẹn khám thành công!');
-      navigate('/appointments');
+      toast.success("Cập nhật lịch hẹn khám thành công!");
+      navigate("/appointments");
     } catch (error) {
-      console.error('Lỗi cập nhật lịch hẹn:', error);
-      toast.error(error.response?.data?.message || 'Không thể cập nhật lịch hẹn!');
+      console.error("Lỗi cập nhật lịch hẹn:", error);
+      toast.error(
+        error.response?.data?.message || "Không thể cập nhật lịch hẹn!",
+      );
     } finally {
       setIsLoading(false);
     }
@@ -129,37 +142,41 @@ export default function AppointmentEdit() {
 
   const statusOptions = [
     {
-      value: 'Scheduled',
-      label: 'Chờ xác nhận',
-      desc: 'Mới đăng ký lịch',
-      activeClass: 'border-blue-600 bg-blue-50/70 text-blue-800',
-      dot: 'bg-blue-500'
+      value: "Scheduled",
+      label: "Chờ xác nhận",
+      desc: "Mới đăng ký lịch",
+      activeClass: "border-blue-600 bg-blue-50/70 text-blue-800",
+      dot: "bg-blue-500",
     },
     {
-      value: 'Confirmed',
-      label: 'Đã xác nhận',
-      desc: 'Bác sĩ đã nhận lịch',
-      activeClass: 'border-amber-500 bg-amber-50/70 text-amber-800',
-      dot: 'bg-amber-500'
+      value: "Confirmed",
+      label: "Đã xác nhận",
+      desc: "Bác sĩ đã nhận lịch",
+      activeClass: "border-amber-500 bg-amber-50/70 text-amber-800",
+      dot: "bg-amber-500",
     },
     {
-      value: 'Completed',
-      label: 'Hoàn thành',
-      desc: 'Đã khám xong',
-      activeClass: 'border-emerald-600 bg-emerald-50/70 text-emerald-800',
-      dot: 'bg-emerald-500'
+      value: "Completed",
+      label: "Hoàn thành",
+      desc: "Đã khám xong",
+      activeClass: "border-emerald-600 bg-emerald-50/70 text-emerald-800",
+      dot: "bg-emerald-500",
     },
     {
-      value: 'Cancelled',
-      label: 'Đã hủy',
-      desc: 'Hủy ca khám',
-      activeClass: 'border-red-500 bg-red-50/70 text-red-800',
-      dot: 'bg-red-500'
-    }
+      value: "Cancelled",
+      label: "Đã hủy",
+      desc: "Hủy ca khám",
+      activeClass: "border-red-500 bg-red-50/70 text-red-800",
+      dot: "bg-red-500",
+    },
   ];
 
   if (isFetchingData) {
-    return <div className="p-8 text-center text-gray-500">Đang tải dữ liệu lịch hẹn #{id}...</div>;
+    return (
+      <div className="p-8 text-center text-gray-500">
+        Đang tải dữ liệu lịch hẹn #{id}...
+      </div>
+    );
   }
 
   return (
@@ -182,9 +199,12 @@ export default function AppointmentEdit() {
               <CalendarCheck className="w-6 h-6" />
             </div>
             <div>
-              <h1 className="text-xl font-extrabold">Cập nhật Thông tin Lịch hẹn</h1>
+              <h1 className="text-xl font-extrabold">
+                Cập nhật Thông tin Lịch hẹn
+              </h1>
               <p className="text-xs text-teal-50 mt-0.5">
-                Điều chỉnh thời gian, bác sĩ phụ trách hoặc trạng thái ca khám #{id}
+                Điều chỉnh thời gian, bác sĩ phụ trách hoặc trạng thái ca khám #
+                {id}
               </p>
             </div>
           </div>
@@ -205,10 +225,13 @@ export default function AppointmentEdit() {
                   required
                   className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm font-semibold text-gray-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all cursor-pointer"
                 >
-                  <option value="" disabled>-- Chọn bệnh nhân --</option>
+                  <option value="" disabled>
+                    -- Chọn bệnh nhân --
+                  </option>
                   {patients.map((pat) => (
                     <option key={pat.id} value={pat.id}>
-                      {pat.fullName} {pat.phone ? `- (${pat.phone})` : `(#${pat.id})`}
+                      {pat.fullName}{" "}
+                      {pat.phone ? `- (${pat.phone})` : `(#${pat.id})`}
                     </option>
                   ))}
                 </select>
@@ -227,10 +250,12 @@ export default function AppointmentEdit() {
                   required
                   className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm font-semibold text-gray-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all cursor-pointer"
                 >
-                  <option value="" disabled>-- Chọn bác sĩ khám --</option>
+                  <option value="" disabled>
+                    -- Chọn bác sĩ khám --
+                  </option>
                   {doctors.map((doc) => (
                     <option key={doc.id} value={doc.id}>
-                      {doc.fullName} — [{doc.specialty || 'Đa khoa'}]
+                      {doc.fullName} — [{doc.specialty || "Đa khoa"}]
                     </option>
                   ))}
                 </select>
@@ -251,7 +276,9 @@ export default function AppointmentEdit() {
                     type="date"
                     required
                     value={formData.date}
-                    onChange={(e) => setFormData({ ...formData, date: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, date: e.target.value })
+                    }
                     className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-gray-200 text-sm font-semibold text-gray-800 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 cursor-pointer"
                   />
                 </div>
@@ -267,7 +294,9 @@ export default function AppointmentEdit() {
                     type="time"
                     required
                     value={formData.time}
-                    onChange={(e) => setFormData({ ...formData, time: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, time: e.target.value })
+                    }
                     className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-gray-200 text-sm font-extrabold text-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 cursor-pointer"
                   />
                 </div>
@@ -286,8 +315,8 @@ export default function AppointmentEdit() {
                     onClick={() => setFormData({ ...formData, time: slot })}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                       formData.time === slot
-                        ? 'bg-teal-600 text-white shadow-xs'
-                        : 'bg-white text-gray-600 border border-gray-200 hover:border-teal-400 hover:text-teal-700'
+                        ? "bg-teal-600 text-white shadow-xs"
+                        : "bg-white text-gray-600 border border-gray-200 hover:border-teal-400 hover:text-teal-700"
                     }`}
                   >
                     {slot}
@@ -309,11 +338,13 @@ export default function AppointmentEdit() {
                   <button
                     key={st.value}
                     type="button"
-                    onClick={() => setFormData({ ...formData, status: st.value })}
+                    onClick={() =>
+                      setFormData({ ...formData, status: st.value })
+                    }
                     className={`p-3 rounded-2xl border-2 text-left transition-all cursor-pointer ${
                       isSelected
                         ? st.activeClass
-                        : 'border-gray-100 bg-gray-50/50 hover:bg-gray-100/70 text-gray-600'
+                        : "border-gray-100 bg-gray-50/50 hover:bg-gray-100/70 text-gray-600"
                     }`}
                   >
                     <div className="flex items-center gap-2">
@@ -337,7 +368,9 @@ export default function AppointmentEdit() {
               <textarea
                 rows={3}
                 value={formData.reason}
-                onChange={(e) => setFormData({ ...formData, reason: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, reason: e.target.value })
+                }
                 placeholder="Nhập triệu chứng hoặc ghi chú điều chỉnh..."
                 className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all"
               />
@@ -358,7 +391,7 @@ export default function AppointmentEdit() {
               className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold shadow-sm transition-all cursor-pointer disabled:opacity-50"
             >
               <Save className="w-4 h-4" />
-              <span>{isLoading ? 'Đang lưu...' : 'Lưu cập nhật lịch hẹn'}</span>
+              <span>{isLoading ? "Đang lưu..." : "Lưu cập nhật lịch hẹn"}</span>
             </button>
           </div>
         </form>
